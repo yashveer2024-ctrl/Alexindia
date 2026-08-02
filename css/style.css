@@ -1,0 +1,1694 @@
+/*=========================================================
+ Alexinda Link In Bio
+ File : css/style.css
+ Version : 2.0
+=========================================================*/
+
+
+/*=========================================================
+ RESET
+=========================================================*/
+
+
+*,
+*::before,
+*::after{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+
+
+body{
+
+    font-family:
+    "Inter",
+    sans-serif;
+
+    background:#f8fafc;
+
+    color:#0f172a;
+
+    line-height:1.6;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+}
+
+
+
+body.dark{
+
+    background:#020617;
+
+    color:#f8fafc;
+
+}
+
+
+
+img{
+
+    max-width:100%;
+
+    display:block;
+
+}
+
+
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+
+
+button{
+
+    border:none;
+
+    cursor:pointer;
+
+    font-family:inherit;
+
+}
+
+
+
+
+/*=========================================================
+ CONTAINER
+=========================================================*/
+
+
+.container{
+
+    width:100%;
+
+    max-width:1180px;
+
+    margin:auto;
+
+    padding:
+
+    0 20px;
+
+}
+
+
+
+
+
+/*=========================================================
+ LOADER
+=========================================================*/
+
+
+#loader{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#ffffff;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:15px;
+
+    z-index:9999;
+
+}
+
+
+
+body.dark #loader{
+
+    background:#020617;
+
+}
+
+
+
+.loader-spinner{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    border:5px solid #e2e8f0;
+
+    border-top-color:#2563eb;
+
+    animation:
+
+    spin 1s linear infinite;
+
+}
+
+
+
+@keyframes spin{
+
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+
+}
+
+
+
+
+/*=========================================================
+ HEADER
+=========================================================*/
+
+
+header{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    z-index:1000;
+
+    background:
+
+    rgba(255,255,255,.75);
+
+    backdrop-filter:
+
+    blur(15px);
+
+}
+
+
+
+body.dark header{
+
+    background:
+
+    rgba(2,6,23,.75);
+
+}
+
+
+
+.header-wrapper{
+
+    height:80px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+
+
+.logo{
+
+    font-size:26px;
+
+    font-weight:800;
+
+    color:#2563eb;
+
+}
+
+
+
+.header-actions{
+
+    display:flex;
+
+    gap:12px;
+
+}
+
+
+
+.header-actions button{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    background:#eff6ff;
+
+    color:#2563eb;
+
+    font-size:18px;
+
+}
+
+
+
+body.dark .header-actions button{
+
+    background:#1e293b;
+
+    color:#fff;
+
+}
+
+
+
+
+
+
+
+/*=========================================================
+ HERO
+=========================================================*/
+
+
+.hero{
+
+    position:relative;
+
+    padding-top:120px;
+
+    padding-bottom:50px;
+
+}
+
+
+
+.hero-cover{
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:300px;
+
+    background:
+
+    linear-gradient(
+
+    135deg,
+
+    #2563eb,
+
+    #7c3aed
+
+    );
+
+    z-index:-1;
+
+}
+
+
+
+.overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    rgba(0,0,0,.15);
+
+}
+
+
+
+
+
+
+.profile-card{
+
+    max-width:500px;
+
+    margin:auto;
+
+    text-align:center;
+
+    padding:35px 25px;
+
+}
+
+
+
+.glass{
+
+    background:
+
+    rgba(255,255,255,.75);
+
+    backdrop-filter:
+
+    blur(20px);
+
+    border-radius:25px;
+
+    box-shadow:
+
+    0 20px 50px rgba(0,0,0,.12);
+
+}
+
+
+
+body.dark .glass{
+
+    background:
+
+    rgba(15,23,42,.75);
+
+}
+
+
+
+
+.profile-image{
+
+    width:130px;
+
+    height:130px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    margin:
+
+    -90px auto 20px;
+
+    border:
+
+    5px solid white;
+
+}
+
+
+
+body.dark .profile-image{
+
+    border-color:#1e293b;
+
+}
+
+
+
+
+.profile-card h1{
+
+    font-size:36px;
+
+    font-weight:800;
+
+}
+
+
+
+.profile-card p{
+
+    color:#64748b;
+
+    margin-top:8px;
+
+}
+
+
+
+body.dark .profile-card p{
+
+    color:#cbd5e1;
+
+}
+
+
+
+.profile-card span{
+
+    display:block;
+
+    margin-top:12px;
+
+    font-size:14px;
+
+}
+
+
+
+
+
+/*=========================================================
+ BUTTONS
+=========================================================*/
+
+
+.hero-buttons{
+
+    margin-top:25px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:12px;
+
+}
+
+
+
+.primary-btn,
+.secondary-btn{
+
+    padding:12px 25px;
+
+    border-radius:50px;
+
+    font-weight:600;
+
+}
+
+
+
+.primary-btn{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+
+
+.secondary-btn{
+
+    background:#e2e8f0;
+
+    color:#0f172a;
+
+}
+
+
+
+body.dark .secondary-btn{
+
+    background:#334155;
+
+    color:white;
+
+}
+
+/*=========================================================
+ STATS
+=========================================================*/
+
+
+.stats{
+
+    padding:30px 0;
+
+}
+
+
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(3,1fr);
+
+    gap:20px;
+
+}
+
+
+
+.stat-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    text-align:center;
+
+    box-shadow:
+
+    0 10px 30px rgba(0,0,0,.08);
+
+}
+
+
+
+body.dark .stat-card{
+
+    background:#0f172a;
+
+}
+
+
+
+.stat-card h2{
+
+    font-size:32px;
+
+    font-weight:800;
+
+    color:#2563eb;
+
+}
+
+
+
+.stat-card p{
+
+    color:#64748b;
+
+    margin-top:5px;
+
+}
+
+
+
+body.dark .stat-card p{
+
+    color:#cbd5e1;
+
+}
+
+
+
+
+
+
+/*=========================================================
+ SECTION
+=========================================================*/
+
+
+.section{
+
+    padding:70px 0;
+
+}
+
+
+
+.section-title{
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+}
+
+
+
+.section-title h2{
+
+    font-size:32px;
+
+    font-weight:800;
+
+}
+
+
+
+.section-title p{
+
+    margin-top:8px;
+
+    color:#64748b;
+
+}
+
+
+
+body.dark .section-title p{
+
+    color:#cbd5e1;
+
+}
+
+
+
+
+
+
+/*=========================================================
+ SOCIAL GRID
+=========================================================*/
+
+
+.social-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(2,1fr);
+
+    gap:20px;
+
+}
+
+
+
+
+
+/*=========================================================
+ SOCIAL CARD
+=========================================================*/
+
+
+.social-card{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:22px;
+
+    background:white;
+
+    border-radius:20px;
+
+    box-shadow:
+
+    0 10px 30px rgba(0,0,0,.08);
+
+}
+
+
+
+body.dark .social-card{
+
+    background:#0f172a;
+
+}
+
+
+
+.social-card>i{
+
+    width:55px;
+
+    height:55px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:#eff6ff;
+
+    color:#2563eb;
+
+    font-size:25px;
+
+}
+
+
+
+body.dark .social-card>i{
+
+    background:#1e293b;
+
+}
+
+
+
+.social-card div{
+
+    flex:1;
+
+}
+
+
+
+.social-card h3{
+
+    font-size:18px;
+
+}
+
+
+
+.social-card p{
+
+    font-size:14px;
+
+    color:#64748b;
+
+}
+
+
+
+body.dark .social-card p{
+
+    color:#cbd5e1;
+
+}
+
+
+
+.visit-btn{
+
+    padding:9px 18px;
+
+    background:#2563eb;
+
+    color:white;
+
+    border-radius:50px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+
+
+
+
+
+/*=========================================================
+ PRODUCTS
+=========================================================*/
+
+
+.product-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(4,1fr);
+
+    gap:20px;
+
+}
+
+
+
+
+.product-card{
+
+    background:white;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    box-shadow:
+
+    0 10px 30px rgba(0,0,0,.08);
+
+}
+
+
+
+body.dark .product-card{
+
+    background:#0f172a;
+
+}
+
+
+
+
+
+.product-image{
+
+    height:220px;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+
+.product-image img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+
+
+.badge{
+
+    position:absolute;
+
+    top:15px;
+
+    left:15px;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:12px;
+
+}
+
+
+
+
+.product-content{
+
+    padding:20px;
+
+}
+
+
+
+.product-content h3{
+
+    font-size:18px;
+
+    margin-bottom:10px;
+
+}
+
+
+
+.product-content p{
+
+    color:#64748b;
+
+    font-size:14px;
+
+}
+
+
+
+body.dark .product-content p{
+
+    color:#cbd5e1;
+
+}
+
+
+
+
+
+.product-footer{
+
+    margin-top:20px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+
+
+.price{
+
+    font-size:20px;
+
+    font-weight:800;
+
+    color:#2563eb;
+
+}
+
+
+
+
+.buy-btn{
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:10px 18px;
+
+    border-radius:50px;
+
+    font-size:14px;
+
+}
+
+
+
+
+
+
+/*=========================================================
+ DOWNLOADS
+=========================================================*/
+
+
+.download-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(4,1fr);
+
+    gap:20px;
+
+}
+
+
+
+.download-card{
+
+    padding:30px 20px;
+
+    background:white;
+
+    border-radius:20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:15px;
+
+    box-shadow:
+
+    0 10px 30px rgba(0,0,0,.08);
+
+}
+
+
+
+body.dark .download-card{
+
+    background:#0f172a;
+
+}
+
+
+
+.download-card i{
+
+    font-size:35px;
+
+    color:#2563eb;
+
+}
+
+
+
+.download-card span{
+
+    font-weight:600;
+
+}
+
+/*=========================================================
+ WRITE TO US
+=========================================================*/
+
+
+.write-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(4,1fr);
+
+    gap:18px;
+
+}
+
+
+
+.write-btn{
+
+    padding:18px;
+
+    border-radius:18px;
+
+    background:white;
+
+    color:#0f172a;
+
+    font-weight:600;
+
+    box-shadow:
+
+    0 10px 30px rgba(0,0,0,.08);
+
+}
+
+
+
+body.dark .write-btn{
+
+    background:#0f172a;
+
+    color:white;
+
+}
+
+
+
+
+
+.write-btn:hover{
+
+    transform:translateY(-5px);
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+
+
+
+
+
+/*=========================================================
+ FOOTER
+=========================================================*/
+
+
+footer{
+
+    padding:60px 0 30px;
+
+    background:#0f172a;
+
+    color:white;
+
+}
+
+
+
+.footer-content{
+
+    text-align:center;
+
+}
+
+
+
+.footer-avatar{
+
+    width:90px;
+
+    height:90px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    margin:auto;
+
+    border:
+
+    4px solid rgba(255,255,255,.2);
+
+}
+
+
+
+.footer-content h3{
+
+    margin-top:15px;
+
+    font-size:26px;
+
+}
+
+
+
+.footer-content p{
+
+    color:#cbd5e1;
+
+}
+
+
+
+.footer-social{
+
+    margin-top:25px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+}
+
+
+
+.footer-social a{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:#1e293b;
+
+    font-size:20px;
+
+}
+
+
+
+.footer-social a:hover{
+
+    background:#2563eb;
+
+}
+
+
+
+.copyright{
+
+    margin-top:30px;
+
+    font-size:14px;
+
+}
+
+
+
+
+
+
+
+/*=========================================================
+ SCROLL TOP
+=========================================================*/
+
+
+#scrollTop{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    background:#2563eb;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    z-index:999;
+
+}
+
+
+
+#scrollTop.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+
+
+
+
+/*=========================================================
+ FLOATING WHATSAPP
+=========================================================*/
+
+
+#floatingWhatsapp{
+
+    position:fixed;
+
+    left:25px;
+
+    bottom:25px;
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    background:#25D366;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:28px;
+
+    z-index:999;
+
+    box-shadow:
+
+    0 10px 25px rgba(0,0,0,.25);
+
+}
+
+
+
+
+
+
+/*=========================================================
+ PROGRESS BAR
+=========================================================*/
+
+
+#progressBar{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    height:4px;
+
+    width:0;
+
+    background:#2563eb;
+
+    z-index:2000;
+
+}
+
+
+
+
+
+
+
+/*=========================================================
+ DARK MODE GLOBAL
+=========================================================*/
+
+
+body.dark{
+
+    background:#020617;
+
+}
+
+
+
+body.dark .section{
+
+    color:white;
+
+}
+
+
+
+body.dark .social-card,
+body.dark .product-card,
+body.dark .download-card,
+body.dark .stat-card,
+body.dark .write-btn{
+
+    border:
+
+    1px solid rgba(255,255,255,.05);
+
+}
+
+
+
+
+
+
+/*=========================================================
+ EMPTY STATE
+=========================================================*/
+
+
+.empty-state{
+
+    text-align:center;
+
+    padding:40px;
+
+    color:#64748b;
+
+    background:white;
+
+    border-radius:20px;
+
+}
+
+
+
+body.dark .empty-state{
+
+    background:#0f172a;
+
+    color:#cbd5e1;
+
+}
+
+
+
+
+
+
+
+/*=========================================================
+ TABLET
+=========================================================*/
+
+
+@media(max-width:1024px){
+
+
+.product-grid{
+
+    grid-template-columns:
+
+    repeat(2,1fr);
+
+}
+
+
+
+.download-grid{
+
+    grid-template-columns:
+
+    repeat(2,1fr);
+
+}
+
+
+
+.write-grid{
+
+    grid-template-columns:
+
+    repeat(2,1fr);
+
+}
+
+
+
+}
+
+
+
+
+
+/*=========================================================
+ MOBILE
+=========================================================*/
+
+
+@media(max-width:768px){
+
+
+
+.container{
+
+    padding:
+
+    0 15px;
+
+}
+
+
+
+.header-wrapper{
+
+    height:70px;
+
+}
+
+
+
+.logo{
+
+    font-size:22px;
+
+}
+
+
+
+
+.profile-card h1{
+
+    font-size:30px;
+
+}
+
+
+
+
+.stats-grid{
+
+    grid-template-columns:
+
+    1fr;
+
+}
+
+
+
+
+
+.social-grid{
+
+    grid-template-columns:
+
+    1fr;
+
+}
+
+
+
+
+
+.product-grid{
+
+    grid-template-columns:
+
+    1fr;
+
+}
+
+
+
+
+
+.download-grid{
+
+    grid-template-columns:
+
+    1fr;
+
+}
+
+
+
+
+
+.write-grid{
+
+    grid-template-columns:
+
+    1fr;
+
+}
+
+
+
+
+
+.section{
+
+    padding:50px 0;
+
+}
+
+
+
+
+
+.hero-cover{
+
+    height:250px;
+
+}
+
+
+
+.social-card{
+
+    padding:18px;
+
+}
+
+
+
+.social-card>i{
+
+    width:48px;
+
+    height:48px;
+
+    font-size:20px;
+
+}
+
+
+
+.visit-btn{
+
+    padding:
+
+    8px 14px;
+
+}
+
+
+
+}
+
+
+
+
+/*=========================================================
+ SMALL MOBILE
+=========================================================*/
+
+
+@media(max-width:420px){
+
+
+
+.hero-buttons{
+
+    flex-direction:column;
+
+}
+
+
+
+.primary-btn,
+.secondary-btn{
+
+    width:100%;
+
+}
+
+
+
+.product-footer{
+
+    flex-direction:column;
+
+    gap:15px;
+
+    align-items:flex-start;
+
+}
+
+
+
+}
+

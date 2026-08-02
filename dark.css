@@ -1,0 +1,418 @@
+/*======================================================
+ Alexinda Link In Bio
+ File : css/dark.css
+ Version : 1.0
+======================================================*/
+
+/*
+    Dark mode is enabled by adding:
+    <body class="dark">
+
+    JavaScript (theme.js) will handle:
+    - Theme toggle
+    - LocalStorage
+    - System preference
+*/
+
+/*======================================================
+ DARK ROOT VARIABLES
+======================================================*/
+
+body.dark{
+
+    --background:#0f172a;
+
+    --card:#162033;
+
+    --secondary:#f8fafc;
+
+    --text:#f8fafc;
+
+    --text-light:#94a3b8;
+
+    --border:#293548;
+
+    --shadow:
+        0 18px 40px rgba(0,0,0,.45);
+
+    background:var(--background);
+
+    color:var(--text);
+
+}
+
+/*======================================================
+ BODY
+======================================================*/
+
+body.dark{
+
+    background:var(--background);
+
+    color:var(--text);
+
+}
+
+/*======================================================
+ HEADER
+======================================================*/
+
+body.dark header{
+
+    background:rgba(15,23,42,.82);
+
+    border-bottom:1px solid rgba(255,255,255,.06);
+
+    backdrop-filter:blur(18px);
+
+}
+
+body.dark .logo{
+
+    color:#ffffff;
+
+}
+
+/*======================================================
+ HEADER BUTTONS
+======================================================*/
+
+body.dark .header-actions button{
+
+    background:#1e293b;
+
+    color:#fff;
+
+    box-shadow:none;
+
+}
+
+body.dark .header-actions button:hover{
+
+    background:var(--primary);
+
+}
+
+/*======================================================
+ HERO
+======================================================*/
+
+body.dark .profile-card{
+
+    background:#162033;
+
+    color:#fff;
+
+}
+
+body.dark .profile-card p{
+
+    color:#94a3b8;
+
+}
+
+body.dark .profile-card span{
+
+    color:#60a5fa;
+
+}
+
+/*======================================================
+ STATS
+======================================================*/
+
+body.dark .stat-card{
+
+    background:#162033;
+
+    color:#fff;
+
+    border-color:#233147;
+
+}
+
+body.dark .stat-card p{
+
+    color:#94a3b8;
+
+}
+
+/*======================================================
+ SECTION TITLES
+======================================================*/
+
+body.dark .section-title h2{
+
+    color:#ffffff;
+
+}
+
+body.dark .section-title p{
+
+    color:#94a3b8;
+
+}
+
+/*======================================================
+ SOCIAL
+======================================================*/
+
+body.dark .social-card{
+
+    background:#162033;
+
+    border:1px solid #233147;
+
+}
+
+body.dark .social-card:hover{
+
+    border-color:#3b82f6;
+
+}
+
+body.dark .social-card h3{
+
+    color:#ffffff;
+
+}
+
+body.dark .social-card p{
+
+    color:#94a3b8;
+
+}
+
+body.dark .social-card i{
+
+    background:#1d2b45;
+
+    color:#60a5fa;
+
+}
+
+/*======================================================
+ PRODUCTS
+======================================================*/
+
+body.dark .product-card{
+
+    background:#162033;
+
+    border:1px solid #233147;
+
+}
+
+body.dark .product-content h3{
+
+    color:#fff;
+
+}
+
+body.dark .product-content p{
+
+    color:#94a3b8;
+
+}
+
+body.dark .price{
+
+    color:#60a5fa;
+
+}
+
+/*======================================================
+ DOWNLOADS
+======================================================*/
+
+body.dark .download-card{
+
+    background:#162033;
+
+    border:1px solid #233147;
+
+    color:#ffffff;
+
+}
+
+body.dark .download-card:hover{
+
+    border-color:#3b82f6;
+
+}
+
+body.dark .download-card i{
+
+    color:#60a5fa;
+
+}
+
+/*======================================================
+ WRITE US
+======================================================*/
+
+body.dark .write-btn{
+
+    background:#162033;
+
+    color:#fff;
+
+    border:1px solid #233147;
+
+}
+
+body.dark .write-btn:hover{
+
+    background:var(--primary);
+
+}
+
+/*======================================================
+ BUTTONS
+======================================================*/
+
+body.dark .secondary-btn{
+
+    background:#1d2b45;
+
+    color:#fff;
+
+}
+
+body.dark .secondary-btn:hover{
+
+    background:var(--primary);
+
+}
+
+body.dark .visit-btn{
+
+    color:#fff;
+
+}
+
+body.dark .buy-btn{
+
+    color:#fff;
+
+}
+
+/*======================================================
+ FOOTER
+======================================================*/
+
+body.dark footer{
+
+    background:#020617;
+
+}
+
+body.dark .footer-content p{
+
+    color:#94a3b8;
+
+}
+
+body.dark .copyright{
+
+    color:#64748b;
+
+}
+
+/*======================================================
+ FLOATING BUTTONS
+======================================================*/
+
+body.dark #scrollTop{
+
+    background:#2563eb;
+
+}
+
+body.dark #floatingWhatsapp{
+
+    box-shadow:
+        0 15px 40px rgba(37,211,102,.25);
+
+}
+
+/*======================================================
+ GLASS EFFECT
+======================================================*/
+
+body.dark .glass{
+
+    background:rgba(22,32,51,.78);
+
+    backdrop-filter:blur(22px);
+
+    -webkit-backdrop-filter:blur(22px);
+
+}
+
+/*======================================================
+ SCROLLBAR
+======================================================*/
+
+body.dark ::-webkit-scrollbar-track{
+
+    background:#111827;
+
+}
+
+body.dark ::-webkit-scrollbar-thumb{
+
+    background:#2563eb;
+
+}
+
+body.dark ::-webkit-scrollbar-thumb:hover{
+
+    background:#3b82f6;
+
+}
+
+/*======================================================
+ SELECTION
+======================================================*/
+
+body.dark ::selection{
+
+    background:#2563eb;
+
+    color:#fff;
+
+}
+
+/*======================================================
+ SMOOTH THEME TRANSITION
+======================================================*/
+
+body,
+header,
+footer,
+.profile-card,
+.stat-card,
+.social-card,
+.product-card,
+.download-card,
+.write-btn,
+.primary-btn,
+.secondary-btn,
+.buy-btn,
+.visit-btn,
+#scrollTop,
+#floatingWhatsapp{
+
+    transition:
+        background .35s ease,
+        color .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease,
+        transform .35s ease;
+
+}
+
+/*======================================================
+ END OF DARK.CSS
+======================================================*/

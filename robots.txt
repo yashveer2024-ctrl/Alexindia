@@ -1,0 +1,17 @@
+/*
+ Alexinda Link in Bio
+ robots.txt
+*/
+
+User-agent: *
+
+Allow: /
+
+Disallow: /google-apps-script/
+Disallow: /deployment/
+Disallow: /private/
+Disallow: /.git/
+Disallow: /.env
+
+
+Sitemap: https://your-domain.com/sitemap.xml

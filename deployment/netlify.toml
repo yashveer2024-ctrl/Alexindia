@@ -1,0 +1,63 @@
+#=========================================================
+# Alexinda Link in Bio
+# Netlify Configuration
+#=========================================================
+
+
+[build]
+
+publish = "."
+
+
+
+#=========================================================
+# Security Headers
+#=========================================================
+
+[[headers]]
+
+for = "/*"
+
+[headers.values]
+
+X-Frame-Options = "SAMEORIGIN"
+
+X-XSS-Protection = "1; mode=block"
+
+X-Content-Type-Options = "nosniff"
+
+Referrer-Policy = "strict-origin-when-cross-origin"
+
+
+
+#=========================================================
+# Cache Static Files
+#=========================================================
+
+[[headers]]
+
+for = "/assets/*"
+
+[headers.values]
+
+Cache-Control = "public, max-age=31536000, immutable"
+
+
+
+[[headers]]
+
+for = "/css/*"
+
+[headers.values]
+
+Cache-Control = "public, max-age=86400"
+
+
+
+[[headers]]
+
+for = "/js/*"
+
+[headers.values]
+
+Cache-Control = "public, max-age=86400"
