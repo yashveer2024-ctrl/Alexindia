@@ -359,7 +359,7 @@ TAGLINE
 */
 
 
-if(data.Tagline){
+if(data.tagline){
 
 
 const text =
