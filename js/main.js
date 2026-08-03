@@ -351,7 +351,33 @@ data.profileImage;
 }
 
 
+/*
+COVER IMAGE
+*/
 
+
+if(data.coverImage){
+
+
+const img =
+
+document.querySelector(
+
+".cover-image"
+
+);
+
+
+
+if(img)
+
+img.src =
+
+data.coverImage;
+
+
+
+}
 
 
 /*
