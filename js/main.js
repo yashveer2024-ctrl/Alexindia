@@ -192,19 +192,19 @@ const App = {
           TAGLINE
         -----------------------------------------*/
 
-        if (data.tagline) {
+        if (data.Tagline) {
 
             const tag =
                 document.getElementById("siteTagline");
 
             if (tag)
-                tag.textContent = data.tagline;
+                tag.textContent = data.Tagline;
 
             const footerTag =
                 document.getElementById("footerTagline");
 
             if (footerTag)
-                footerTag.textContent = data.tagline;
+                footerTag.textContent = data.Tagline;
 
         }
 
@@ -213,19 +213,19 @@ const App = {
           PROFILE IMAGE
         -----------------------------------------*/
 
-        if (data.profileImage) {
+        if (data.ProfileImage) {
 
             const profile =
                 document.getElementById("profileImage");
 
             if (profile)
-                profile.src = data.profileImage;
+                profile.src = data.ProfileImage;
 
             const footer =
                 document.getElementById("footerImage");
 
             if (footer)
-                footer.src = data.profileImage;
+                footer.src = data.ProfileImage;
 
         }
 
@@ -291,14 +291,14 @@ const App = {
           THEME COLOR
         -----------------------------------------*/
 
-        if (data.themeColor) {
+        if (data.ThemeColor) {
 
             document
                 .documentElement
                 .style
                 .setProperty(
                     "--primary",
-                    data.themeColor
+                    data.ThemeColor
                 );
 
             const meta =
@@ -309,7 +309,7 @@ const App = {
             if (meta)
                 meta.setAttribute(
                     "content",
-                    data.themeColor
+                    data.ThemeColor
                 );
 
         }
@@ -320,7 +320,7 @@ const App = {
         -----------------------------------------*/
 
         if (
-            String(data.darkMode)
+            String(data.DarkMode)
                 .toLowerCase() === "true"
         ) {
 
@@ -349,11 +349,11 @@ const App = {
         if (!this.config)
             return;
 
-        if (this.config.themeColor) {
+        if (this.config.ThemeColor) {
 
             document.documentElement.style.setProperty(
                 "--primary",
-                this.config.themeColor
+                this.config.ThemeColor
             );
 
         }
