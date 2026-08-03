@@ -1,394 +1,573 @@
 /*=========================================================
  Alexinda Link In Bio
- File : js/api.js
- Version : 3.0
- Google Apps Script API Connector
+ File : js/app.js
+ Version : 2.0
+ Purpose : Core Application Controller
 =========================================================*/
 
 "use strict";
 
-const API = {
 
-    /*=====================================================
-      GOOGLE APPS SCRIPT WEB APP URL
-    =====================================================*/
+const App = {
 
-    BASE_URL:
-    "https://script.google.com/macros/s/AKfycbzu-eGSsoBojxdHus3A8vhZ-OvofPmwOgyS5VnRkLPpXoMtd6G_8uE7L3WhPg5rLb8u6w/exec",
 
+    version:"2.0.0",
 
+    initialized:false,
 
-    /*=====================================================
-      REQUEST TIMEOUT
-    =====================================================*/
+    loader:null,
 
-    TIMEOUT:15000,
+    scrollButton:null,
 
+    year:null
 
 
-    /*=====================================================
-      BUILD URL
-    =====================================================*/
+};
 
-    buildURL:function(action){
 
-        return (
+/*=========================================================
+INIT
+=========================================================*/
 
-            this.BASE_URL +
 
-            "?action=" +
+App.init = async function(){
 
-            encodeURIComponent(action)
 
-        );
+    if(this.initialized) return;
 
-    },
 
+    this.initialized=true;
 
 
-    /*=====================================================
-      FETCH WITH TIMEOUT
-    =====================================================*/
+    console.log(
+        "%cAlexinda Started",
+        "color:#2563eb;font-size:16px;font-weight:bold"
+    );
 
-    fetchWithTimeout:async function(
 
-        url,
+    this.cache();
 
-        options={}
 
-    ){
+    this.yearUpdate();
 
-        const controller =
 
-        new AbortController();
+    this.bind();
 
-        const timer =
 
-        setTimeout(
+    await this.loadModules();
 
-            ()=>controller.abort(),
 
-            this.TIMEOUT
+    this.finishLoading();
 
-        );
-
-        try{
-
-            const response =
-
-            await fetch(
-
-                url,
-
-                {
-
-                    ...options,
-
-                    signal:controller.signal
-
-                }
-
-            );
-
-            clearTimeout(timer);
-
-            return response;
-
-        }
-
-        catch(error){
-
-            clearTimeout(timer);
-
-            throw error;
-
-        }
-
-    },
-
-
-
-    /*=====================================================
-      GET REQUEST
-    =====================================================*/
-
-    get:async function(action){
-
-        try{
-
-            const response =
-
-            await this.fetchWithTimeout(
-
-                this.buildURL(action)
-
-            );
-
-            if(!response.ok){
-
-                throw new Error(
-
-                    "HTTP " +
-
-                    response.status
-
-                );
-
-            }
-
-            return await response.json();
-
-        }
-
-        catch(error){
-
-            console.error(
-
-                "[API GET]",
-
-                error
-
-            );
-
-            return{
-
-                success:false,
-
-                error:error.message
-
-            };
-
-        }
-
-    },
-
-
-    /*=====================================================
-      POST REQUEST
-    =====================================================*/
-
-    post: async function (payload = {}) {
-
-        try {
-
-            const response =
-                await this.fetchWithTimeout(
-
-                    this.BASE_URL,
-
-                    {
-                        method: "POST",
-
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-
-                        body: JSON.stringify(payload)
-
-                    }
-
-                );
-
-            if (!response.ok) {
-
-                throw new Error(
-
-                    "HTTP " + response.status
-
-                );
-
-            }
-
-            return await response.json();
-
-        }
-
-        catch (error) {
-
-            console.error(
-
-                "[API POST]",
-
-                error
-
-            );
-
-            return {
-
-                success: false,
-
-                error: error.message
-
-            };
-
-        }
-
-    },
-
-
-
-    /*=====================================================
-      CONFIG
-    =====================================================*/
-
-    getConfig: function () {
-
-        return this.get("config");
-
-    },
-
-
-
-    /*=====================================================
-      SOCIAL LINKS
-    =====================================================*/
-
-    getSocialLinks: function () {
-
-        return this.get("social");
-
-    },
-
-
-
-    /*=====================================================
-      PRODUCTS
-    =====================================================*/
-
-    getProducts: function () {
-
-        return this.get("products");
-
-    },
-
-
-
-    /*=====================================================
-      DOWNLOADS
-    =====================================================*/
-
-    getDownloads: function () {
-
-        return this.get("downloads");
-
-    },
-
-
-
-    /*=====================================================
-      SEND ANALYTICS
-    =====================================================*/
-
-    sendAnalytics: function (payload = {}) {
-
-        return this.post(payload);
-
-    },
-
-
-
-    /*=====================================================
-      TRACK EVENT
-    =====================================================*/
-
-    track: function (
-
-        event,
-
-        data = {}
-
-    ) {
-
-        return this.sendAnalytics({
-
-            event: event,
-
-            page: location.pathname,
-
-            url: location.href,
-
-            userAgent: navigator.userAgent,
-
-            timestamp: new Date().toISOString(),
-
-            ...data
-
-        });
-
-    },
-
-    /*=====================================================
-      PING SERVER
-    =====================================================*/
-
-    ping: function () {
-
-        return this.get("ping");
-
-    },
-
-
-
-    /*=====================================================
-      CHECK CONNECTION
-    =====================================================*/
-
-    checkConnection: async function () {
-
-        try {
-
-            const response = await this.ping();
-
-            return (
-
-                response &&
-
-                response.success === true
-
-            );
-
-        }
-
-        catch (error) {
-
-            console.error(
-
-                "[API Connection]",
-
-                error
-
-            );
-
-            return false;
-
-        }
-
-    },
-
-
-
-    /*=====================================================
-      VERSION
-    =====================================================*/
-
-    version: function () {
-
-        return "3.0";
-
-    }
 
 };
 
 
 
+
 /*=========================================================
- EXPORT
+CACHE DOM
 =========================================================*/
 
-window.API = API;
+
+App.cache=function(){
+
+
+    this.loader=document.getElementById(
+        "loader"
+    );
+
+
+    this.scrollButton=document.getElementById(
+        "scrollTop"
+    );
+
+
+    this.year=document.getElementById(
+        "currentYear"
+    );
+
+
+};
+
 
 
 
 /*=========================================================
- END OF FILE
+MODULE LOADER
+=========================================================*/
+
+
+App.loadModules=async function(){
+
+
+    try{
+
+
+        if(window.Theme){
+
+            Theme.init();
+
+        }
+
+
+
+        if(window.Social){
+
+
+            if(typeof Social.load==="function"){
+
+                await Social.load();
+
+            }
+
+        }
+
+
+
+        if(window.Products){
+
+
+            if(typeof Products.load==="function"){
+
+                await Products.load();
+
+            }
+
+        }
+
+
+
+        if(window.Downloads){
+
+
+            if(typeof Downloads.load==="function"){
+
+                await Downloads.load();
+
+            }
+
+        }
+
+
+
+        if(window.Analytics){
+
+
+            Analytics.track(
+                "application_loaded"
+            );
+
+
+        }
+
+
+
+    }
+
+    catch(error){
+
+
+        console.error(
+            "Application module error:",
+            error
+        );
+
+
+    }
+
+
+
+};
+
+
+
+
+/*=========================================================
+FINISH LOADING
+=========================================================*/
+
+
+App.finishLoading=function(){
+
+
+    document.body.classList.remove(
+        "loading"
+    );
+
+
+    if(this.loader){
+
+
+        this.loader.classList.add(
+            "hide"
+        );
+
+
+        setTimeout(()=>{
+
+
+            if(this.loader){
+
+                this.loader.remove();
+
+            }
+
+
+        },500);
+
+
+    }
+
+
+};
+
+
+
+
+
+/*=========================================================
+YEAR
+=========================================================*/
+
+
+App.yearUpdate=function(){
+
+
+    if(this.year){
+
+
+        this.year.textContent =
+        new Date().getFullYear();
+
+
+    }
+
+
+};
+
+
+
+
+/*=========================================================
+SCROLL BUTTON
+=========================================================*/
+
+
+App.scrollCheck=function(){
+
+
+    if(!this.scrollButton) return;
+
+
+
+    if(window.scrollY > 300){
+
+
+        this.scrollButton.classList.add(
+            "show"
+        );
+
+
+    }
+
+    else{
+
+
+        this.scrollButton.classList.remove(
+            "show"
+        );
+
+
+    }
+
+
+};
+
+
+
+
+App.scrollTop=function(){
+
+
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+
+};
+
+
+
+
+
+/*=========================================================
+IMAGE FALLBACK
+=========================================================*/
+
+
+App.imageFallback=function(){
+
+
+    document
+    .querySelectorAll("img")
+    .forEach(img=>{
+
+
+        img.addEventListener(
+            "error",
+            ()=>{
+
+
+                if(
+                    !img.dataset.failed
+                ){
+
+
+                    img.dataset.failed=true;
+
+
+                    img.src =
+                    "assets/images/placeholder.png";
+
+
+                }
+
+
+            }
+        );
+
+
+    });
+
+
+};
+
+
+
+
+
+/*=========================================================
+SMOOTH LINKS
+=========================================================*/
+
+
+App.smoothLinks=function(){
+
+
+    document
+    .querySelectorAll(
+        'a[href^="#"]'
+    )
+    .forEach(link=>{
+
+
+        link.addEventListener(
+            "click",
+            e=>{
+
+
+                const id =
+                link.getAttribute("href");
+
+
+                const target =
+                document.querySelector(id);
+
+
+
+                if(target){
+
+
+                    e.preventDefault();
+
+
+                    target.scrollIntoView({
+
+                        behavior:"smooth"
+
+                    });
+
+
+                }
+
+
+            }
+        );
+
+
+    });
+
+
+};
+
+
+
+
+
+/*=========================================================
+NETWORK
+=========================================================*/
+
+
+App.network=function(){
+
+
+
+    window.addEventListener(
+        "online",
+        ()=>{
+
+
+            if(window.Utils){
+
+                Utils.toast(
+                    "Back Online"
+                );
+
+            }
+
+
+        }
+    );
+
+
+
+    window.addEventListener(
+        "offline",
+        ()=>{
+
+
+            if(window.Utils){
+
+                Utils.toast(
+                    "Internet Offline"
+                );
+
+            }
+
+
+        }
+    );
+
+
+};
+
+
+
+
+
+/*=========================================================
+EVENTS
+=========================================================*/
+
+
+App.bind=function(){
+
+
+
+    window.addEventListener(
+
+        "scroll",
+
+        ()=>{
+
+            App.scrollCheck();
+
+        }
+
+    );
+
+
+
+    if(this.scrollButton){
+
+
+        this.scrollButton.addEventListener(
+
+            "click",
+
+            ()=>{
+
+                App.scrollTop();
+
+            }
+
+        );
+
+
+    }
+
+
+
+    this.imageFallback();
+
+
+    this.smoothLinks();
+
+
+    this.network();
+
+
+
+};
+
+
+
+
+
+/*=========================================================
+EMERGENCY LOADER RELEASE
+=========================================================*/
+
+
+setTimeout(()=>{
+
+
+    if(window.App){
+
+
+        App.finishLoading();
+
+
+    }
+
+
+},7000);
+
+
+
+
+
+/*=========================================================
+START
+=========================================================*/
+
+
+document.addEventListener(
+
+"DOMContentLoaded",
+
+()=>{
+
+
+    App.init();
+
+
+}
+
+);
+
+
+
+
+window.App=App;
+
+
+/*=========================================================
+END
 =========================================================*/
