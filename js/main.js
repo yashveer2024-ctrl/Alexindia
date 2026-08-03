@@ -213,7 +213,7 @@ const App = {
           PROFILE IMAGE
         -----------------------------------------*/
 
-        if (data.ProfileImage) {
+        if (data.profileImage) {
 
             const profile =
                 document.getElementById("profileImage");
