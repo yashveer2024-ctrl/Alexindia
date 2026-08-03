@@ -189,22 +189,22 @@ const App = {
 
 
         /*-----------------------------------------
-          TAGLINE
+          tagline
         -----------------------------------------*/
 
-        if (data.Tagline) {
+        if (data.tagline) {
 
             const tag =
                 document.getElementById("siteTagline");
 
             if (tag)
-                tag.textContent = data.Tagline;
+                tag.textContent = data.tagline;
 
             const footerTag =
                 document.getElementById("footerTagline");
 
             if (footerTag)
-                footerTag.textContent = data.Tagline;
+                footerTag.textContent = data.tagline;
 
         }
 
@@ -213,19 +213,19 @@ const App = {
           PROFILE IMAGE
         -----------------------------------------*/
 
-        if (data.ProfileImage) {
+        if (data.profileImage) {
 
             const profile =
                 document.getElementById("profileImage");
 
             if (profile)
-                profile.src = data.ProfileImage;
+                profile.src = data.profileImage;
 
             const footer =
                 document.getElementById("footerImage");
 
             if (footer)
-                footer.src = data.ProfileImage;
+                footer.src = data.profileImage;
 
         }
 
@@ -291,14 +291,14 @@ const App = {
           THEME COLOR
         -----------------------------------------*/
 
-        if (data.ThemeColor) {
+        if (data.themeColor) {
 
             document
                 .documentElement
                 .style
                 .setProperty(
                     "--primary",
-                    data.ThemeColor
+                    data.themeColor
                 );
 
             const meta =
@@ -309,7 +309,7 @@ const App = {
             if (meta)
                 meta.setAttribute(
                     "content",
-                    data.ThemeColor
+                    data.themeColor
                 );
 
         }
@@ -320,7 +320,7 @@ const App = {
         -----------------------------------------*/
 
         if (
-            String(data.DarkMode)
+            String(data.darkMode)
                 .toLowerCase() === "true"
         ) {
 
@@ -349,16 +349,35 @@ const App = {
         if (!this.config)
             return;
 
-        if (this.config.ThemeColor) {
+        if (this.config.themeColor) {
 
             document.documentElement.style.setProperty(
                 "--primary",
-                this.config.ThemeColor
+                this.config.themeColor
             );
 
         }
 
     },
+
+App.applyTheme = function () {
+
+    const data = this.config;
+
+    if (data.themeColor) {
+        document.documentElement.style.setProperty(
+            "--primary",
+            data.themeColor
+        );
+    }
+
+    if (String(data.darkMode).toLowerCase() === "true") {
+        document.body.classList.add("dark");
+    } else {
+        document.body.classList.remove("dark");
+    }
+
+};
 
     /*=====================================================
       SHOW LOADER
