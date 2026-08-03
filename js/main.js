@@ -1,567 +1,577 @@
 /*=========================================================
-
- Alexinda Link In Bio
-
- File : js/main.js
- Version : 2.0
-
- Main Application Controller
-
+  Alexinda Link In Bio
+  File : js/main.js
+  Version : 3.0
+  Main Application Controller
 =========================================================*/
-
 
 "use strict";
 
-
-
 const App = {
 
+    config: {},
 
+    initialized: false,
 
-config:{},
+    /*=====================================================
+      INIT
+    =====================================================*/
 
+    init: async function () {
 
+        if (this.initialized)
+            return;
 
+        this.initialized = true;
 
-/*=========================================================
- INIT
-=========================================================*/
+        console.log("Alexinda App Starting...");
 
+        this.showLoader();
 
-init: async function(){
+        try {
 
+            /*-----------------------------------------
+              LOAD CONFIG
+            -----------------------------------------*/
 
+            await this.loadConfig();
 
-console.log(
-"Alexinda App Starting..."
-);
 
+            /*-----------------------------------------
+              LOAD SOCIAL LINKS
+            -----------------------------------------*/
 
+            if (window.Social) {
 
-try{
+                await Social.load();
 
+            }
 
 
-this.showLoader();
+            /*-----------------------------------------
+              LOAD PRODUCTS
+            -----------------------------------------*/
 
+            if (window.Products) {
 
+                await Products.load();
 
+            }
 
-/*
-LOAD CONFIG FROM GOOGLE SHEET
-*/
 
+            /*-----------------------------------------
+              LOAD DOWNLOADS
+            -----------------------------------------*/
 
-await this.loadConfig();
+            if (window.Downloads) {
 
+                await Downloads.load();
 
+            }
 
 
+            /*-----------------------------------------
+              INIT ANALYTICS
+            -----------------------------------------*/
 
-/*
-LOAD SOCIAL LINKS
-*/
+            if (window.Analytics) {
 
+                Analytics.init();
 
-try{
+            }
 
-if(window.Social){
 
-await Social.load();
+            /*-----------------------------------------
+              APPLY THEME
+            -----------------------------------------*/
 
-}
+            this.applyTheme();
 
-}
-catch(e){
 
-console.error("Social Load Error",e);
+            /*-----------------------------------------
+              HIDE LOADER
+            -----------------------------------------*/
 
-}
+            this.hideLoader();
 
-/*
-LOAD PRODUCTS
-*/
+            console.log("Alexinda Loaded Successfully");
 
+        }
 
-if(window.Products){
+        catch (error) {
 
-await Products.load();
+            console.error("[APP]", error);
 
-}
+            this.hideLoader();
 
+        }
 
+    },
 
 
 
-/*
-LOAD DOWNLOADS
-*/
+    /*=====================================================
+      LOAD CONFIG
+    =====================================================*/
 
+    loadConfig: async function () {
 
-if(window.Downloads){
+        if (!window.API)
+            return;
 
-await Downloads.load();
+        try {
 
-}
+            const response =
+                await API.getConfig();
 
+            if (
+                response &&
+                response.success &&
+                response.data
+            ) {
 
+                this.config =
+                    response.data;
 
+                this.updateProfile();
 
+            }
 
-/*
-APPLY SETTINGS
+        }
 
-*/
+        catch (error) {
 
+            console.error(
+                "[Config]",
+                error
+            );
 
-this.applyTheme();
+        }
 
+    },
 
+    /*=====================================================
+      UPDATE PROFILE
+    =====================================================*/
 
+    updateProfile: function () {
 
-/*
-ANALYTICS PAGE VIEW
+        const data = this.config;
 
-*/
+        /*-----------------------------------------
+          SITE TITLE
+        -----------------------------------------*/
 
+        if (data.siteName) {
 
-if(window.Analytics){
+            document.title =
+                data.siteName + " | Link In Bio";
 
+            const logo =
+                document.querySelector(".logo");
 
-Analytics.track(
+            if (logo)
+                logo.textContent = data.siteName;
 
-"page_view",
+            const heading =
+                document.getElementById("siteName");
 
-{
+            if (heading)
+                heading.textContent = data.siteName;
 
+            const footerName =
+                document.getElementById("footerName");
 
-title:
+            if (footerName)
+                footerName.textContent = data.siteName;
 
-document.title
+        }
 
 
-}
+        /*-----------------------------------------
+          TAGLINE
+        -----------------------------------------*/
 
-);
+        if (data.Tagline) {
 
+            const tag =
+                document.getElementById("siteTagline");
 
-}
+            if (tag)
+                tag.textContent = data.Tagline;
 
+            const footerTag =
+                document.getElementById("footerTagline");
 
+            if (footerTag)
+                footerTag.textContent = data.Tagline;
 
+        }
 
-this.hideLoader();
 
+        /*-----------------------------------------
+          PROFILE IMAGE
+        -----------------------------------------*/
 
+        if (data.ProfileImage) {
 
-console.log(
+            const profile =
+                document.getElementById("profileImage");
 
-"Alexinda Loaded Successfully"
+            if (profile)
+                profile.src = data.ProfileImage;
 
-);
+            const footer =
+                document.getElementById("footerImage");
 
+            if (footer)
+                footer.src = data.ProfileImage;
 
+        }
 
-}
 
-catch(error){
+        /*-----------------------------------------
+          COVER IMAGE
+        -----------------------------------------*/
 
+        if (
+            data.coverImage &&
+            data.coverImage !== ""
+        ) {
 
-console.error(
+            const cover =
+                document.querySelector(".hero-cover");
 
-"APP ERROR",
+            if (cover) {
 
-error
+                cover.style.backgroundImage =
+                    `url('${data.coverImage}')`;
 
-);
+            }
 
+        }
 
 
-this.hideLoader();
+        /*-----------------------------------------
+          EMAIL
+        -----------------------------------------*/
 
+        if (data.Email) {
 
-}
+            const email =
+                document.querySelector(
+                    'a[href^="mailto:"]'
+                );
 
+            if (email)
+                email.href =
+                    "mailto:" + data.Email;
 
+        }
 
 
-},
+        /*-----------------------------------------
+          FLOATING WHATSAPP
+        -----------------------------------------*/
 
+        if (data.WhatsApp) {
 
+            const wa =
+                document.getElementById(
+                    "floatingWhatsapp"
+                );
 
+            if (wa)
+                wa.href = data.WhatsApp;
 
+        }
 
 
+        /*-----------------------------------------
+          THEME COLOR
+        -----------------------------------------*/
 
-/*=========================================================
- LOAD CONFIG
-=========================================================*/
+        if (data.ThemeColor) {
 
+            document
+                .documentElement
+                .style
+                .setProperty(
+                    "--primary",
+                    data.ThemeColor
+                );
 
-loadConfig: async function(){
+            const meta =
+                document.querySelector(
+                    'meta[name="theme-color"]'
+                );
 
+            if (meta)
+                meta.setAttribute(
+                    "content",
+                    data.ThemeColor
+                );
 
+        }
 
-if(!window.API)
 
-return;
+        /*-----------------------------------------
+          DARK MODE
+        -----------------------------------------*/
 
+        if (
+            String(data.DarkMode)
+                .toLowerCase() === "true"
+        ) {
 
+            document.body.classList.add(
+                "dark"
+            );
 
-const response =
+        } else {
 
-await API.getConfig();
+            document.body.classList.remove(
+                "dark"
+            );
 
+        }
 
+    },
 
 
 
-if(
+    /*=====================================================
+      APPLY THEME
+    =====================================================*/
 
-response &&
+    applyTheme: function () {
 
-response.success
+        if (!this.config)
+            return;
 
-){
+        if (this.config.ThemeColor) {
 
+            document.documentElement.style.setProperty(
+                "--primary",
+                this.config.ThemeColor
+            );
 
-this.config =
+        }
 
-response.data;
+    },
 
+    /*=====================================================
+      SHOW LOADER
+    =====================================================*/
 
+    showLoader: function () {
 
-this.updateProfile();
+        const loader =
+            document.getElementById("loader");
 
+        if (!loader)
+            return;
 
+        loader.style.display = "flex";
+        loader.style.opacity = "1";
 
-}
+    },
 
 
 
+    /*=====================================================
+      HIDE LOADER
+    =====================================================*/
 
-},
+    hideLoader: function () {
 
+        const loader =
+            document.getElementById("loader");
 
+        if (!loader)
+            return;
 
+        loader.style.opacity = "0";
 
+        setTimeout(() => {
 
+            loader.style.display = "none";
 
+        }, 400);
 
+    },
 
-/*=========================================================
- UPDATE PROFILE
-=========================================================*/
 
 
-updateProfile:function(){
+    /*=====================================================
+      SHARE BUTTON
+    =====================================================*/
 
+    share: async function () {
 
+        try {
 
-const data =
+            if (navigator.share) {
 
-this.config;
+                await navigator.share({
 
+                    title: document.title,
 
+                    text: document.title,
 
-/*
-TITLE
-*/
+                    url: location.href
 
+                });
 
-if(data.siteName){
+            } else {
 
+                await navigator.clipboard.writeText(location.href);
 
-document.title =
+                alert("Link copied successfully.");
 
-data.siteName +
+            }
 
-" | Link In Bio";
+        }
 
+        catch (e) {
 
+            console.log(e);
 
-const logo =
+        }
 
-document.querySelector(
+    },
 
-".logo"
 
-);
 
+    /*=====================================================
+      COPY LINK
+    =====================================================*/
 
+    copyLink: async function () {
 
-if(logo)
+        try {
 
-logo.textContent =
+            await navigator.clipboard.writeText(location.href);
 
-data.siteName;
+            alert("Link copied.");
 
+        }
 
+        catch (e) {
 
-}
+            console.error(e);
 
+        }
 
+    },
 
 
 
-/*
-PROFILE IMAGE
-*/
+    /*=====================================================
+      BIND EVENTS
+    =====================================================*/
 
+    bindEvents: function () {
 
-if(data.profileImage){
+        const shareBtn =
+            document.getElementById("shareBtn");
 
+        if (shareBtn) {
 
-const img =
+            shareBtn.addEventListener("click", () => {
 
-document.querySelector(
+                this.share();
 
-".profile-image"
+            });
 
-);
+        }
 
 
 
-if(img)
+        const copyBtn =
+            document.getElementById("copyBtn");
 
-img.src =
+        if (copyBtn) {
 
-data.profileImage;
+            copyBtn.addEventListener("click", () => {
 
+                this.copyLink();
 
+            });
 
-const footerImg =
+        }
 
-document.querySelector(
 
-".footer-avatar"
 
-);
+        const scrollTop =
+            document.getElementById("scrollTop");
 
+        if (scrollTop) {
 
+            scrollTop.addEventListener("click", () => {
 
-if(footerImg)
+                window.scrollTo({
 
-footerImg.src =
+                    top: 0,
 
-data.profileImage;
+                    behavior: "smooth"
 
+                });
 
+            });
 
-}
+        }
 
 
 
+        window.addEventListener("scroll", () => {
 
+            if (!scrollTop)
+                return;
 
-/*
-TAGLINE
-*/
+            if (window.scrollY > 400) {
 
+                scrollTop.classList.add("show");
 
-if(data.Tagline){
+            } else {
 
+                scrollTop.classList.remove("show");
 
-const text =
+            }
 
-document.querySelector(
+        });
 
-".profile-card p"
-
-);
-
-
-
-if(text)
-
-text.textContent =
-
-data.tagline;
-
-
-
-}
-
-
-
-
-},
-
-
-
-
-
-
-
-/*=========================================================
- THEME
-=========================================================*/
-
-
-applyTheme:function(){
-
-
-
-const color =
-
-this.config.themeColor;
-
-
-
-if(color){
-
-
-document.documentElement.style
-
-.setProperty(
-
-"--primary",
-
-color
-
-);
-
-
-
-}
-
-
-
-if(
-
-String(this.config.darkMode)
-
-.toLowerCase()
-
-==="true"
-
-){
-
-
-document.body.classList.add(
-
-"dark"
-
-);
-
-
-
-}
-
-
-
-},
-
-
-
-
-
-
-
-/*=========================================================
- LOADER
-=========================================================*/
-
-
-showLoader:function(){
-
-
-
-const loader =
-
-document.getElementById(
-
-"loader"
-
-);
-
-
-
-if(loader)
-
-loader.style.display="flex";
-
-
-
-},
-
-
-
-
-
-
-hideLoader:function(){
-
-
-
-const loader =
-
-document.getElementById(
-
-"loader"
-
-);
-
-
-
-if(loader){
-
-
-
-loader.style.opacity="0";
-
-
-
-setTimeout(()=>{
-
-
-loader.style.display="none";
-
-
-},500);
-
-
-
-}
-
-
-
-}
-
-
-
-
+    }
 
 };
 
 
 
+/*=========================================================
+  START APP
+=========================================================*/
 
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
 
+        App.init();
+
+        App.bindEvents();
+
+    }
+);
 
 
 
 /*=========================================================
- START APPLICATION
+  EXPORT
 =========================================================*/
 
-
-document.addEventListener(
-
-"DOMContentLoaded",
-
-()=>{
-
-
-App.init();
-
-
-
-});
-
-
-
-
-
-
 window.App = App;
+
+
+
+/*=========================================================
+  END OF FILE
+=========================================================*/
